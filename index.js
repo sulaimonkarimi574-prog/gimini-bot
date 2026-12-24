@@ -12,7 +12,7 @@ const PHONE = (process.env.PHONE_NUMBER || '').replace(/\D/g, '');
 let enabled = true;
 
 async function askGemini(parts) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${KEY}`, {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${KEY}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
