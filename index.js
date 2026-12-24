@@ -1,7 +1,8 @@
 import express from 'express';
 import pino from 'pino';
-import makeWASocket, { useMultiFileAuthState, DisconnectReason, downloadMediaMessage } from '@whiskeysockets/baileys';
-
+import baileys, { useMultiFileAuthState, DisconnectReason, downloadMediaMessage } from '@whiskeysockets/baileys';
+const makeWASocket =
+baileys.default | | baileys;
 const app = express();
 app.get('/', (req, res) => res.send('Bot is alive'));
 app.listen(process.env.PORT || 3000, () => console.log('Web server started'));
