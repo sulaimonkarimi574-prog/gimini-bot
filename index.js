@@ -72,10 +72,12 @@ async function start() {
         const prompt = text || (m.imageMessage ? 'Ин суратро фаҳмон' : 'Гӯш кун ва ҷавоб деҳ');
         reply = await askGemini([{ text: prompt }, { inlineData: { mimeType: mime, data: buf.toString('base64') } }]);
       } else if (text) {
-        reply = await askGemini([{ text }]);
+        reply = await askGemini([{ text: (memory.get(jid) || '') + '\nКорбар: ' + text }]); memory.set(jid, ((memory.get(jid) || '') + '\nКорбар: ' + text + '\nТу: ' + reply).slice(-4000));
       } else return;
       await sock.sendMessage(jid, { text: reply }, { quoted: msg });
     } catch (e) { console.log('Error', e.message); }
   });
 }
+const memory = new Map();
+start();
 start();
