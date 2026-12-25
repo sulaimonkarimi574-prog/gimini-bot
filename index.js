@@ -47,7 +47,7 @@ async function start() {
   });
 
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
-    if (type !== 'notify') return;
+    if (type === 'append' && !messages[0]?.key?.fromMe) return;
     const msg = messages[0];
     const jid = msg.key.remoteJid;
     if (!jid || jid.endsWith('@g.us') || jid === 'status@broadcast') return;
